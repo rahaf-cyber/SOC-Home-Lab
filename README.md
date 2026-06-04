@@ -1,7 +1,8 @@
-SOC Home Lab — Threat Detection Splunk SIEM
+SOC Home Lab – Threat Detection with Splunk SIEM
+
 Summary
-I created this home lab to have some experience in practically followed everywhere in a SOC environment. So this was simple, we setup 2 kali linux VMs for this purpose, one to be a defender which uses splunk and other one to simulate the attacks. At that point I was curious to see if Splunk could understand what the attacker was doing live.
-Two of the most common types of lab attacks are simulated: a Nmap port scan, and an SSH brute force. It will then use rsyslog to forward logss from the attacker machine into splunk for initial analysis.
+I created this home lab to gain hands-on experience with technologies and workflows commonly used in a Security Operations Center (SOC) environment. So this was simple, we setup 2 kali linux VMs for this purpose, one to be a defender which uses splunk and other one to simulate the attacks. At that point I was curious to see if Splunk could understand what the attacker was doing live.
+Two of the most common types of lab attacks are simulated: a Nmap port scan, and an SSH brute force. It will then use rsyslog to forward logs from the attacker machine into splunk for initial analysis.
 ________________________________________
 Lab Environment
 Module Data
@@ -19,9 +20,10 @@ http://127.0.0.1:8000
 ________________________________________
 Configuring Log Forwarding
 I installed rsyslog and told it to send logs to the defender's IP on UDP port 514 to get logs flowing from the attacker VM into Splunk:
-* @10. 0.2.10:514 | sudo tee -a /etc/rsyslog conf
+echo ". @10.0.2.10:514" | sudo tee -a /etc/rsyslog.conf
 sudo systemctl restart rsyslog
 I fired a test message to verify it is working:
+logger "TEST: Port scan attack from Attacker VM 10.0.2.15"
 This logged (processed) port scan attack from Attacker VM 10.0.2.15 which Splunk picked right away - it started telling me that the pipeline works!
 ________________________________________
 Attack Simulation
@@ -66,5 +68,27 @@ Skills Demonstrated
 •	SSH brute force detection
 •	Security dashboard creation
 •	Security event investigation and documentation
+________________________________________
+
+
+## Screenshots
+
+### Splunk Installation
+![Splunk Installation](screenshots/splunk-installation.png)
+
+### Rsyslog Configuration
+![Rsyslog Configuration](screenshots/rsyslog-configuration.png)
+
+### Syslog Log Ingestion
+![Syslog Log Ingestion](screenshots/syslog-log-ingestion.png)
+
+### Nmap Scan Results
+![Nmap Scan](screenshots/nmap-scan-results.png)
+
+### Hydra SSH Brute Force Attack
+![Hydra Attack](screenshots/hydra-bruteforce-attack.png)
+
+### Failed Password Detection
+![Failed Password Detection](screenshots/failed-password-detection.png)
 
 
